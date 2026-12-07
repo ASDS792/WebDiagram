@@ -1,0 +1,315 @@
+body {
+    display: flex;
+    margin: 0;
+    height: 100vh;
+    font-family: Arial, sans-serif;
+    color: #333;
+}
+
+.leftbar {
+    width: 250px;
+    background-color: #f8f9fa;
+    border-right: 1px solid #dee2e6;
+    padding: 20px;
+    box-sizing: border-box;
+    
+    /* ИСПРАВЛЕНИЕ ТУТ: Включаем флекс в колонку и делаем пропуск 10 пикселей */
+    display: flex;
+    flex-direction: column;
+    gap: 12px; 
+}
+
+.canvas {
+    flex-grow: 1;
+    background-color: #ffffff;
+    position: relative;
+    overflow: hidden;
+}
+
+.property {
+    width: 250px;
+    background-color: #f8f9fa;
+    border-left: 1px solid #dee2e6;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.Diagram {
+    background-color: white;
+    padding: 10px 15px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    cursor: grab;
+    user-select: none;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* Позволяет абсолютно позиционировать элементы внутри виджета */
+.chart-widget {
+    position: absolute;
+    width: 320px;
+    height: 240px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+/* Базовое состояние заголовка */
+.widget-header span[contenteditable="true"] {
+    position: relative;
+    cursor: text;
+    padding: 2px 6px;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    outline: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Эффект при наведении на текст: подсвечиваем фон */
+.widget-header span[contenteditable="true"]:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+/* Добавляем иконку карандаша через Юникод символ ✎ */
+.widget-header span[contenteditable="true"]::after {
+    content: "✎";
+    font-size: 11px;
+    color: #adb5bd;
+    opacity: 0; /* Изначально карандаш невидим */
+    transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+/* Показываем карандаш только тогда, когда пользователь навел мышь на заголовок */
+.widget-header span[contenteditable="true"]:hover::after {
+    opacity: 1;
+}
+
+/* Когда пользователь уже кликнул и вовсю пишет текст, прячем карандаш, чтобы не мешался */
+.widget-header span[contenteditable="true"]:focus::after {
+    opacity: 0 !important;
+}
+
+/* Красивая аккуратная рамка вокруг текста в момент редактирования */
+.widget-header span[contenteditable="true"]:focus {
+    background-color: #ffffff;
+    box-shadow: inset 0 0 0 1px #ced4da;
+}
+
+/* Ручка для изменения размера в правом нижнем углу */
+.widget-resizer {
+    width: 14px;
+    height: 14px;
+    background: linear-gradient(135deg, transparent 40%, #adb5bd 40%, transparent 55%, #adb5bd 55%);
+    position: absolute;
+    right: 4px;
+    bottom: 4px;
+    cursor: nwse-resize; /* Курсор наклонной стрелки (северо-запад / юго-восток) */
+    user-select: none;
+    z-index: 10; /* Чтобы ручка была поверх холста графика */
+}
+
+.widget-header {
+    display: flex;
+    justify-content: space-between; /* Расталкивает заголовок и крестик по краям */
+    align-items: center;
+    padding: 8px 12px;
+    background-color: #f1f3f5;
+    border-bottom: 1px solid #dee2e6;
+    cursor: move;
+    font-size: 12px;
+    color: #6c757d;
+    font-weight: bold;
+    user-select: none;
+    box-sizing: border-box;
+}
+
+
+.widget-delete-btn {
+    cursor: pointer !important; 
+    color: #adb5bd;
+    font-weight: bold;
+    font-size: 14px;
+    padding: 2px 6px;
+    display: inline-block;
+    transition: color 0.2s ease;
+}
+
+.widget-delete-btn:hover {
+    color: #dc3545;
+}
+
+
+/* Контейнер внутри виджета, где непосредственно рисуется график */
+.widget-body {
+    flex-grow: 1;
+    width: 100%;
+    height: 100%;
+}
+
+.canvas-scene {
+    position: absolute; /* Чтобы элемент не зависел от потока текста */
+    width: 5000px;      /* Огромная ширина рабочей области */
+    height: 5000px;     /* Огромная высота рабочей области */
+    left: 0;
+    top: 0;
+
+    /* Твоя сетка */
+    background-image: 
+        linear-gradient(to right, #e0e0e0 1px, transparent 1px),
+        linear-gradient(to bottom, #e0e0e0 1px, transparent 1px);
+    background-size: 20px 20px;
+
+    /* ИСПРАВЛЕНИЕ ТУТ: Фиксируем точку зума в левом верхнем углу */
+    transform-origin: 0 0;
+}
+
+/* Подсветка активного (выбранного) виджета */
+.chart-widget.active-widget {
+    outline: 2px solid #5470c6; /* Синяя рамка */
+    box-shadow: 0 6px 12px rgba(84, 112, 198, 0.2);
+}
+
+/* Стилизация элементов в панели свойств */
+.property {
+    width: 250px;
+    background-color: #f8f9fa;
+    border-left: 1px solid #dee2e6;
+    padding: 20px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Отступы между настройками */
+}
+
+.property h3 {
+    margin-top: 0;
+    font-size: 16px;
+    color: #495057;
+    border-bottom: 1px solid #dee2e6;
+    padding-bottom: 8px;
+}
+
+.property-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.property-group label {
+    font-size: 12px;
+    color: #6c757d;
+    font-weight: bold;
+}
+
+.property-group input[type="color"],
+.property-group select {
+    width: 100%;
+    padding: 6px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+/* Основной контейнер для панели вкладок (фиксируется внизу canvas) */
+.sheets-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 36px;
+    background-color: #f1f3f5;
+    border-top: 1px solid #dee2e6;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    gap: 5px;
+    user-select: none;
+    z-index: 100;
+    box-sizing: border-box;
+}
+
+/* Стилизация одной вкладки */
+.sheet-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 100%;
+    padding: 0 15px;
+    background-color: #e9ecef;
+    border: 1px solid #dee2e6;
+    border-bottom: none;
+    border-radius: 4px 4px 0 0;
+    font-size: 13px;
+    font-weight: 500;
+    color: #495057;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    position: relative;
+    box-sizing: border-box;
+}
+
+/* Эффект наведения на неактивную вкладку */
+.sheet-tab:hover {
+    background-color: #dee2e6;
+    color: #212529;
+}
+
+/* Активная вкладка (выбранная прямо сейчас) */
+.sheet-tab.active-sheet {
+    background-color: #ffffff;
+    color: #5470c6;
+    font-weight: bold;
+    border-color: #dee2e6;
+    border-top: 3px solid #5470c6; /* Синяя акцентная полоска сверху */
+    padding-top: 0; /* Компенсация толщины бордера */
+}
+
+/* Крестик удаления внутри вкладки */
+.sheet-close-btn {
+    font-size: 11px;
+    color: #adb5bd;
+    border-radius: 50%;
+    width: 14px;
+    height: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
+}
+
+.sheet-close-btn:hover {
+    background-color: #dc3545;
+    color: white;
+}
+
+/* Кнопка добавления нового листа (+) */
+.add-sheet-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+    background-color: transparent;
+    color: #6c757d;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 15px;
+    transition: all 0.15s ease;
+}
+
+.add-sheet-btn:hover {
+    background-color: #dee2e6;
+    color: #5470c6;
+}
+
+/* ТРЕБУЕТСЯ КОРРЕКЦИЯ: Чтобы панель вкладок не перекрывала нижнюю часть холста, 
+уменьшим размер видимой области сцены на высоту панели (36px) */
+.canvas-scene {
+    bottom: 36px;
+}
