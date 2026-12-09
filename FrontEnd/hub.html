@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebDiagram — Добро пожаловать</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="hub.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="hub-header anim">
+      <a href="hub.html" class="brand">
+        <span>WebDiagram</span>
+      </a>
+      <nav class="header-nav">
+        <a href="index.html" class="btn-primary btn-sm">Открыть конструктор</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <h1 class="hero-title anim delay-2">
+            Добро пожаловать в WebDiagram
+          </h1>
+          <p class="hero-desc anim delay-3">
+            Простой конструктор диаграмм на свободном холсте. Загружайте таблицы Excel или
+            данные из SQLite, собирайте дашборды на нескольких листах и настраивайте графики ECharts.
+          </p>
+          <div class="hero-actions anim delay-4">
+            <a href="index.html" class="btn-primary">
+              Перейти в конструктор
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="app-mockup anim delay-3" aria-label="Превью интерфейса WebDiagram">
+          <div class="mockup-bar">
+            <div class="mockup-dots">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="mono">index.html</span>
+          </div>
+          <div class="mockup-body">
+            <div class="mockup-left">
+              <div class="mockup-pill">Excel</div>
+              <div class="mockup-pill">SQL</div>
+            </div>
+            <div class="mockup-canvas">
+              <div class="mini-widget">
+                <span class="mini-widget-title">Продажи.xlsx</span>
+                <div class="mini-bars">
+                  <span style="height: 45%"></span>
+                  <span style="height: 78%"></span>
+                  <span style="height: 60%"></span>
+                  <span style="height: 92%"></span>
+                </div>
+              </div>
+              <div class="mini-widget">
+                <span class="mini-widget-title">visitors_stats</span>
+                <div class="mini-donut"></div>
+              </div>
+            </div>
+            <div class="mockup-right">
+              <div class="prop-line short"></div>
+              <div class="prop-line"></div>
+              <div class="prop-line short"></div>
+              <div class="prop-line"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="features-section anim delay-4">
+        <h2 class="section-title">Что есть в приложении</h2>
+        <div class="features-grid">
+          <article class="feature-card">
+            <span class="feature-tag mono">.xlsx / .xls</span>
+            <h3>Импорт из Excel</h3>
+            <p>Перетащите файл прямо на холст — категории и значения подхватятся автоматически.</p>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-tag mono">SQLite</span>
+            <h3>Таблицы базы данных</h3>
+            <p>Выбирайте нужную таблицу через FastAPI и стройте графики по данным из БД.</p>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-tag mono">Canvas</span>
+            <h3>Холст и листы</h3>
+            <p>Перемещение, масштабирование, изменение размеров и автосохранение в браузере.</p>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-tag mono">ECharts 5.5</span>
+            <h3>Настройка графиков</h3>
+            <p>Столбчатые, линейные, круговые, кольцевые и Роза Найтингейл с выбором цветов.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    
+  </div>
+</body>
+</html>
